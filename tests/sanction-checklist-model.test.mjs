@@ -210,6 +210,20 @@ test("a year question is done when no year is pending; all N/A or no years behav
   assert.equal(itemStatus(profile(), item), "pending");
 });
 
+test("ITR and balance sheet can be marked N/A as a whole, keeping their years", () => {
+  const rows = [{ year: 2023, status: "pending" }, { year: 2024, status: "received" }];
+  for (const key of ["itrYears", "balanceSheetYears"]) {
+    const c = profile({ items: { [key]: { status: "na", rows } } });
+    assert.equal(itemStatus(c, byKey[key]), "na");
+    assert.ok(!pendingItems(c).some(item => item.key === key));
+    assert.equal(yearRows(c, byKey[key]).length, 2);
+    const row = checklistReport(c).sections.flatMap(s => s.rows).find(r => r.label === byKey[key].label);
+    assert.equal(row.status, "na");
+    assert.equal(row.years, undefined);
+    assert.equal(itemStatus(profile({ items: { [key]: { status: "pending", rows } } }), byKey[key]), "pending");
+  }
+});
+
 test("summary counts done, pending and N/A over visible items only", () => {
   const checklist = profile({
     constitution: "company",

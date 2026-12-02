@@ -691,17 +691,19 @@ function yearItemHtml(item) {
   const rows = yearRows(data, item);
   const { done, na, total } = yearProgress(data, item);
   const anyPending = rows.some(row => row.status === "pending");
+  const isNA = status === "na";
   return `<div class="sc-row sc-row--years sc-row--${status}">
     <span class="sc-no">${item.no}</span>
     <div class="sc-row-main">
       <div class="sc-years-head">
         <span class="sc-years-title">${esc(itemLabel(item))}</span>
-        <span class="sc-count-pill${rows.length && !anyPending ? " done" : ""}">${done}/${total}${na ? ` · ${na} N/A` : ""}</span>
+        ${isNA ? "" : `<span class="sc-count-pill${rows.length && !anyPending ? " done" : ""}">${done}/${total}${na ? ` · ${na} N/A` : ""}</span>`}
         ${noteButton(item)}
+        ${naButton({ on: isNA, attrs: `data-action="toggleNA" data-key="${item.key}"`, label: `Not applicable: item ${item.no}` })}
       </div>
       ${remarkHtml(item)}
     </div>
-    <div class="sc-years-body">
+    ${isNA ? "" : `<div class="sc-years-body">
       <div class="sc-yt">
         ${rows.length ? rows.map(row => yearRowHtml(item, row)).join("") : `<div class="sc-empty">No years – add at least one.</div>`}
       </div>
@@ -709,7 +711,7 @@ function yearItemHtml(item) {
         <button type="button" class="sc-pill-btn" data-action="rowAdd" data-key="${item.key}">${ICON.plus}<span>Add year</span></button>
         ${anyPending ? `<button type="button" class="sc-pill-btn sc-pill-btn--ok" data-action="rowsAll" data-key="${item.key}">${ICON.checks}<span>All years received</span></button>` : ""}
       </div>
-    </div>
+    </div>`}
   </div>`;
 }
 

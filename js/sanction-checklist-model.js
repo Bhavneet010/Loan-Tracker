@@ -664,6 +664,9 @@ export function numberSections(sections) {
 
 export function itemStatus(checklist, item) {
   if (item.years) {
+    // The whole question can be marked N/A (e.g. a new unit with no ITR yet);
+    // the year rows are kept so un-marking restores them.
+    if (checklist?.items?.[item.key]?.status === "na") return "na";
     const { done, total, count } = yearProgress(checklist, item);
     if (count === 0) return "pending"; // every year deleted: still needs one
     if (total === 0) return "na";
@@ -790,7 +793,7 @@ export function checklistReport(checklist) {
             statusLabel: word(status),
             remark: checklist?.items?.[item.key]?.remark || "",
           };
-          if (item.years) {
+          if (item.years && status !== "na") {
             const progress = yearProgress(checklist, item);
             row.statusLabel = status === "pending" ? `${progress.done}/${progress.total}` : word(status);
             row.years = yearRows(checklist, item).map(entry => ({
