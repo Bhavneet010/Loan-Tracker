@@ -112,7 +112,7 @@ test("study abroad adds passport, I-20/CAS, cost sheet and visa; scorecard wordi
 test("degree, gap certificate, scholarship and other income are where expected", () => {
   assert.equal(keys(edu()).includes("eduDegree"), false);
   assert.equal(keys(edu({ priorDegree: true })).includes("eduDegree"), true);
-  for (const key of ["eduGap", "eduScholarship", "eduCo1OtherIncome", "eduFeeReceipts"]) {
+  for (const key of ["eduGap", "eduScholarship", "eduInterestSubsidy", "eduCo1OtherIncome", "eduFeeReceipts"]) {
     assert.ok(keys(edu()).includes(key), key);
     assert.equal(allowsNA(byKey[key]), true, key);
   }
@@ -121,6 +121,8 @@ test("degree, gap certificate, scholarship and other income are where expected",
     assert.equal(allowsNA(byKey[key]), false, key);
   }
   assert.equal(itemStatus(edu({ items: { eduGap: { status: "na" } } }), byKey.eduGap), "na");
+  assert.equal(itemStatus(edu({ items: { eduInterestSubsidy: { status: "na" } } }), byKey.eduInterestSubsidy), "na");
+  assert.equal(shortTag("eduInterestSubsidy"), "Interest subsidy");
 });
 
 test("pending tags: CIBIL checks are not the branch's to send", () => {

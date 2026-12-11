@@ -309,6 +309,13 @@ export const EDU_SECTIONS = [
       { key: "eduFeeStructure", rule: "all", label: "Detailed Fee Structure (from the Institute)" },
       { key: "eduFeeReceipts", rule: "optional", label: "Receipts of Fees Already Paid" },
       { key: "eduScholarship", rule: "optional", label: "Scholarship Letter" },
+      // Optional: only students whose family income is within the scheme
+      // limit claim it, so the officer marks it N/A otherwise.
+      {
+        key: "eduInterestSubsidy",
+        rule: "optional",
+        label: "Interest Subsidy – Family Income Certificate & Claim (CSIS / PM-Vidyalaxmi)",
+      },
     ],
   },
   {
@@ -414,7 +421,7 @@ const SHORT = {
   eduCo2OtherIncome: "Co-app 2 other income",
   edu10th: "10th", edu12th: "12th", eduDegree: "Degree", eduEntrance: "Scorecard", eduGap: "Gap cert.",
   eduAdmission: "Admission letter", eduFeeStructure: "Fee structure", eduFeeReceipts: "Fee receipts",
-  eduScholarship: "Scholarship", eduPassport: "Passport", eduI20: "I-20/CAS", eduFxCost: "Cost sheet",
+  eduScholarship: "Scholarship", eduInterestSubsidy: "Interest subsidy", eduPassport: "Passport", eduI20: "I-20/CAS", eduFxCost: "Cost sheet",
   eduVisa: "Visa", eduCicStudent: "CIBIL (student)", eduCicCo1: "CIBIL (co-app)", eduCicCo2: "CIBIL (co-app 2)",
   eduResidenceVisit: "Residence visit", eduWorkVisitCo1: "Workplace visit", eduWorkVisitCo2: "Co-app 2 workplace visit",
   eduAlStudent: "Student Assets/Liab.", eduAlCo1: "Co-app Assets/Liab.", eduAlCo2: "Co-app 2 Assets/Liab.",
